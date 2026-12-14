@@ -7,7 +7,7 @@ import { showGoogleSection } from '../utils/google'
 import '../styles/auth-extra.css'
 
 function Login() {
-  const { isAuthenticated, login, loginWithGoogle } = useAuth()
+  const { user, isAuthenticated, login, loginWithGoogle } = useAuth()
   const location = useLocation()
 
   const [email, setEmail] = useState('')
