@@ -5,7 +5,7 @@ import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { useRealtime } from '../../hooks/useRealtime'
 import { useToast } from '../../hooks/useToast'
 import { getConversation, sendMessage } from '../../services/chatApi'
-import MessageAttachment, { fileIconClass, formatFileSize } from './messageAttachment'
+import MessageAttachment, { fileIconClass, formatFileSize } from './MessageAttachment'
 import '../../styles/chat-thread.css'
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024
