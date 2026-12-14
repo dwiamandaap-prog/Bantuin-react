@@ -1,0 +1,44 @@
+
+.public-user-page{min-height:100vh;padding:24px 26px 48px;background:var(--theme-surface);color:var(--theme-text)}
+.public-user-back{display:inline-flex;margin:0 0 18px;color:var(--theme-accent);font-weight:700;text-decoration:none;font-size:14px}
+.public-user-card,.public-user-job{border:1px solid var(--theme-border);border-radius:14px;background:var(--theme-surface);box-shadow:0 2px 10px rgba(37,59,48,.04)}
+.public-user-card{padding:24px;margin:0 auto 24px;max-width:820px}
+.public-user-heading{display:flex;align-items:center;gap:16px}
+.public-user-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:var(--theme-accent-soft);color:var(--theme-accent);font-size: calc(30px * var(--font-scale, 1));font-weight:800}
+.public-user-identity h1{margin:0 0 4px;font-size: calc(24px * var(--font-scale, 1));color:var(--theme-text)}
+.public-user-identity p{margin:0 0 7px;color:var(--theme-muted);font-size:14px}
+.public-user-verified{display:inline-flex;align-items:center;gap:5px;color:var(--theme-accent);font-size: calc(12px * var(--font-scale, 1));font-weight:700}
+.public-user-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.public-user-stats>div{display:grid;gap:3px;padding:12px;border-radius:9px;background:var(--theme-surface-muted);text-align:center}
+.public-user-stats strong{font-size: calc(21px * var(--font-scale, 1));color:var(--theme-text)}.public-user-stats span{font-size: calc(12px * var(--font-scale, 1));color:var(--theme-muted)}
+.public-user-jobs{max-width:820px;margin:auto}.public-user-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.public-user-section-heading h2{margin:0 0 4px;font-size:20px}.public-user-section-heading p{margin:0;color:var(--theme-muted);font-size:13px}.public-user-section-heading>span{padding:6px 10px;border-radius:7px;background:var(--theme-surface-muted);color:var(--theme-accent);font-weight:700;font-size:13px}
+.public-user-job{display:block;margin-bottom:12px;padding:18px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}.public-user-job:hover{border-color:var(--theme-accent);transform:translateY(-1px)}.public-user-job-top,.public-user-job-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.public-user-job-top>span:first-child{color:var(--theme-accent);font-size: calc(12px * var(--font-scale, 1));font-weight:700}.public-user-job-status{padding:4px 8px;border-radius:6px;background:var(--theme-surface-muted);font-size: calc(11px * var(--font-scale, 1));color:var(--theme-secondary)}.public-user-job h3{margin:10px 0 5px;font-size: calc(17px * var(--font-scale, 1));color:var(--theme-text)}.public-user-job p{margin:0 0 12px;color:var(--theme-secondary);font-size: calc(13px * var(--font-scale, 1));line-height:1.6}.public-user-job-meta{color:var(--theme-muted);font-size:12px}.public-user-job-meta i{color:var(--theme-accent)}.public-user-job-meta strong{color:var(--theme-accent);font-size:15px}.public-user-empty,.public-user-empty{display:grid;justify-items:center;gap:8px;padding:38px 20px;border:1px dashed var(--theme-border);border-radius:12px;color:var(--theme-muted);text-align:center}.public-user-empty i{font-size:26px}.public-user-empty p{margin:0;font-size:13px}.public-user-empty h1{color:var(--theme-text);font-size:20px}
+@media(max-width:600px){.public-user-page{padding:18px 14px 36px}.public-user-card{padding:18px}.public-user-avatar{width:62px;height:62px;flex-basis:62px}.public-user-identity h1{font-size:20px}.public-user-job{padding:15px}}
+
+.public-user-score-note{margin:14px 0 0;color:var(--theme-muted);font-size:calc(12px * var(--font-scale,1));line-height:1.5}
+
+/* Revisi 10.2: ulasan publik yang terhubung dengan transaksi selesai */
+.public-user-reviews{max-width:820px;margin:0 auto 26px}
+.public-user-review-list{display:grid;gap:12px}
+.public-user-review{padding:18px;border:1px solid var(--theme-border);border-radius:14px;background:var(--theme-surface);box-shadow:0 2px 10px rgba(37,59,48,.035)}
+.public-user-review-heading{display:flex;align-items:center;gap:11px}
+.public-user-reviewer-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:var(--theme-surface-muted);color:var(--theme-accent);font-weight:800;font-size:16px}
+.public-user-reviewer-details{display:grid;gap:3px;min-width:0;flex:1}
+.public-user-reviewer-name{width:fit-content;color:var(--theme-text);font-size:calc(14px * var(--font-scale,1));font-weight:750;text-decoration:none}
+a.public-user-reviewer-name:hover{text-decoration:underline;color:var(--theme-accent)}
+.public-user-reviewer-details>span{color:var(--theme-muted);font-size:calc(12px * var(--font-scale,1))}
+.public-user-review-rating{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#d69a32}
+.public-user-review-rating>span{letter-spacing:1px;font-size:16px}
+.public-user-review-rating strong{color:var(--theme-text);font-size:calc(14px * var(--font-scale,1))}
+.public-user-review-job{margin:13px 0 7px;color:var(--theme-muted);font-size:calc(13px * var(--font-scale,1))}
+.public-user-review-job a{color:var(--theme-accent);font-weight:700;text-decoration:none}
+.public-user-review-job a:hover{text-decoration:underline}
+.public-user-review-text{margin:0 0 11px;color:var(--theme-secondary);font-size:calc(14px * var(--font-scale,1));line-height:1.65;overflow-wrap:anywhere}
+.public-user-review-empty-text{font-style:italic;color:var(--theme-muted)}
+.public-user-review-completed{display:inline-flex;align-items:center;gap:5px;color:var(--theme-success,var(--theme-accent));font-size:calc(12px * var(--font-scale,1));font-weight:700}
+.public-user-review-completed i{font-size:13px}
+.public-user-reviews-empty{margin-top:0}
+@media(max-width:600px){.public-user-review{padding:15px}.public-user-review-rating{gap:4px}.public-user-review-rating>span{font-size:14px}}
+.public-user-review-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.public-user-review-report{border:0;background:transparent;color:var(--theme-muted);font:inherit;font-size:calc(12px * var(--font-scale,1));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.public-user-review-report:hover{color:var(--theme-accent)}

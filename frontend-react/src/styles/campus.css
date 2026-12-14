@@ -1,0 +1,169 @@
+/* ===== Lencana kampus ===== */
+.task-campus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ede8fb;
+  color: #4a3a8f;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.campus-filter .category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== Pencarian tempat pada peta ===== */
+.map-search {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.map-search-label {
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 650;
+}
+
+.map-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.map-search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-search-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #245b43;
+  color: #ffffff;
+  font: inherit;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map-search-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.map-search-hint {
+  color: #829087;
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+.map-search-empty {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f1f5f0;
+  color: #52645a;
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.map-search-empty.is-error {
+  background: #fde5e2;
+  color: #a02f22;
+}
+
+.map-search-results {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-search-results button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dfe6df;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-search-results button:hover,
+.map-search-results button:focus-visible {
+  border-color: #245b43;
+  background: #eef6f0;
+}
+
+.map-search-results i {
+  margin-top: 2px;
+  color: #245b43;
+}
+
+.map-search-results span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.map-search-results strong {
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.map-search-results small {
+  color: #52645a;
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Mode gelap ===== */
+html[data-theme='dark'] .task-campus-badge {
+  background: #2a2552;
+  color: #c9c1ff;
+}
+
+html[data-theme='dark'] .map-search-hint {
+  color: #a9bdb0;
+}
+
+html[data-theme='dark'] .map-search-empty {
+  background: #1f2923;
+  color: #cfe0d4;
+}
+
+html[data-theme='dark'] .map-search-empty.is-error {
+  background: #4a1f1a;
+  color: #ffb4aa;
+}
+
+html[data-theme='dark'] .map-search-results button {
+  border-color: #2f3d34;
+}
+
+html[data-theme='dark'] .map-search-results button:hover,
+html[data-theme='dark'] .map-search-results button:focus-visible {
+  border-color: #6fbf93;
+  background: #172a20;
+}
+
+html[data-theme='dark'] .map-search-results i {
+  color: #8fe0ad;
+}
+
+html[data-theme='dark'] .map-search-results small {
+  color: #a9bdb0;
+}

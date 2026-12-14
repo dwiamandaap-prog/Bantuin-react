@@ -1,0 +1,215 @@
+/* Pesan error per-field */
+.auth-field-error {
+  margin: -7px 0 0;
+  color: #c0392b;
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.form-field-error {
+  display: block;
+  margin-top: 4px;
+  color: #c0392b;
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+html[data-theme='dark'] .auth-field-error,
+html[data-theme='dark'] .form-field-error {
+  color: #ff9a8f;
+}
+
+.auth-field input[aria-invalid='true'] {
+  border-color: #c0392b;
+}
+
+/* Tombol Google */
+.auth-google-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+}
+
+.auth-google-slot.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.auth-google-hint {
+  margin: 8px 0 0;
+  color: #849087;
+  font-size: calc(10px * var(--font-scale, 1));
+  text-align: center;
+}
+
+.auth-link-button {
+  text-decoration: none;
+}
+
+.auth-notice.is-success {
+  border-color: #b9dcc4;
+  background: #e5f4ea;
+  color: #1f5a38;
+}
+
+.auth-verify-hero {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  margin: 8px 0 18px;
+  text-align: center;
+}
+
+.auth-verify-hero i {
+  font-size: 44px;
+}
+
+.auth-verify-hero i.is-success {
+  color: #245b43;
+}
+
+.auth-verify-hero i.is-warning {
+  color: #c27c0e;
+}
+
+/* Banner email belum terverifikasi (di dalam aplikasi) */
+.email-verification-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #f0d58a;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #6b5200;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.email-verification-banner > i {
+  font-size: 18px;
+}
+
+.email-verification-banner > span {
+  flex: 1 1 220px;
+}
+
+.email-verification-banner button {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.email-verification-banner button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.email-verification-banner small {
+  flex-basis: 100%;
+}
+
+html[data-theme='dark'] .email-verification-banner {
+  border-color: #6b5a1f;
+  background: #2b2410;
+  color: #f3dc94;
+}
+
+/* Halaman keamanan akun */
+.security-status-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.security-status-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: 8px;
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.security-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.18);
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.security-badge.is-ok {
+  background: #e1f3e7;
+  color: #1f5a38;
+}
+
+.security-badge.is-warn {
+  background: #fff1cc;
+  color: #7a5600;
+}
+
+html[data-theme='dark'] .security-badge.is-ok {
+  background: #173a27;
+  color: #a6e3bd;
+}
+
+html[data-theme='dark'] .security-badge.is-warn {
+  background: #3a2f10;
+  color: #f3dc94;
+}
+
+.security-form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+.security-form label {
+  display: grid;
+  gap: 6px;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 650;
+}
+
+.security-form input {
+  padding: 10px 12px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.security-inline-message {
+  margin: 8px 0 0;
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.security-inline-message.is-error {
+  color: #c0392b;
+}
+
+.security-inline-message.is-success {
+  color: #1f7a45;
+}
+
+html[data-theme='dark'] .security-inline-message.is-error {
+  color: #ff9a8f;
+}
+
+html[data-theme='dark'] .security-inline-message.is-success {
+  color: #8fe0ad;
+}

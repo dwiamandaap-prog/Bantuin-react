@@ -1,0 +1,40 @@
+/* Tambahan Wallet (melengkapi wallet.css) */
+
+.wallet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wallet-refresh{border:1px solid var(--theme-border);background:var(--theme-surface);color:var(--theme-accent);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:1.1rem}
+.wallet-refresh:disabled{opacity:.5;cursor:default}
+
+.wallet-summary-grid article small{display:block;margin-top:6px;color:var(--theme-muted);font-size:.78rem}
+
+.wallet-panel .wallet-form{grid-template-columns:1fr 1fr 1.4fr auto}
+.wallet-panel select{width:100%;border:1px solid var(--theme-border);border-radius:10px;padding:12px;background:var(--theme-surface-raised);color:var(--theme-text);font:inherit}
+.wallet-panel .wallet-submit{border:0;border-radius:10px;padding:12px 18px;background:var(--brand-primary);color:#fff;font-weight:700;cursor:pointer}
+.wallet-panel .wallet-submit:disabled{opacity:.55;cursor:default}
+.wallet-fine-print{margin:10px 0 0;color:var(--theme-muted);font-size:.82rem;line-height:1.5}
+
+.wallet-tabs{display:flex;gap:6px;margin-bottom:6px;padding:4px;border-radius:12px;background:var(--theme-surface-muted);width:fit-content}
+.wallet-tabs button{border:0;background:transparent;padding:8px 16px;border-radius:9px;color:var(--theme-secondary);font:inherit;font-weight:700;cursor:pointer}
+.wallet-tabs button.active{background:var(--theme-surface);color:var(--theme-accent);box-shadow:var(--shadow-sm)}
+
+.wallet-history-row a{color:inherit;text-decoration:none}
+.wallet-history-row a:hover strong{text-decoration:underline}
+.wallet-history-row .wallet-amount{white-space:nowrap;font-weight:800}
+.wallet-amount.is-in{color:var(--theme-accent)}
+.wallet-amount.is-out{color:#b3402f}
+.wallet-amount.is-neutral{color:var(--theme-muted)}
+html[data-theme='dark'] .wallet-amount.is-out{color:#f0a090}
+
+.wallet-status.pending{background:#fff3df;color:#8a5a10}
+.wallet-status.processed{background:var(--theme-accent-soft);color:var(--theme-accent)}
+.wallet-status.rejected{background:#fde8e4;color:#9b3626}
+html[data-theme='dark'] .wallet-status.pending{background:#3a2f1a;color:#f0c98a}
+html[data-theme='dark'] .wallet-status.rejected{background:#3b2220;color:#f0a090}
+
+.wallet-more{display:flex;justify-content:center;padding-top:14px}
+.wallet-more button{border:1px solid var(--theme-border);background:var(--theme-surface);color:var(--theme-accent);border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.wallet-more button:disabled{opacity:.55;cursor:default}
+
+.wallet-error{padding:18px;border:1px solid var(--theme-border);border-radius:14px;background:var(--theme-surface);text-align:center}
+
+@media(max-width:860px){.wallet-panel .wallet-form{grid-template-columns:1fr 1fr}.wallet-panel .wallet-submit{grid-column:1 / -1}}
+@media(max-width:680px){.wallet-panel .wallet-form{grid-template-columns:1fr}}

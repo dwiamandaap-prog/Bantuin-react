@@ -1,0 +1,163 @@
+/* ===== Berbagi lokasi (sisi pelaksana) ===== */
+.live-share-box {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #dfe6df;
+  border-radius: 10px;
+}
+
+.live-share-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.live-share-toggle input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.live-share-toggle span {
+  display: grid;
+  gap: 2px;
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.live-share-toggle small {
+  color: #52645a;
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.live-share-status {
+  margin: 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  color: #52645a;
+}
+
+.live-share-status.is-active {
+  color: #1f7a45;
+}
+
+.live-share-status.is-denied,
+.live-share-status.is-error,
+.live-share-status.is-unsupported {
+  color: #c0392b;
+}
+
+.task-detail-hint.is-success {
+  background: #e5f4ea;
+  color: #1f5a38;
+}
+
+/* ===== Pelacak (sisi pemilik tugas) ===== */
+.live-tracker {
+  margin-top: 18px;
+}
+
+.live-tracker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.live-tracker-heading h2 {
+  margin: 0;
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.live-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e5f4ea;
+  color: #1f5a38;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.live-badge.is-stale {
+  background: #fff1cc;
+  color: #7a5600;
+}
+
+.live-tracker-meta {
+  margin: 10px 0 0;
+  color: #52645a;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.55;
+}
+
+/* Penanda posisi pelaksana di peta */
+.runner-marker {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+
+.runner-marker-dot {
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.runner-marker-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.35);
+  animation: runner-pulse 1.8s ease-out infinite;
+}
+
+@keyframes runner-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ===== Mode gelap ===== */
+html[data-theme='dark'] .live-share-box {
+  border-color: #2f3d34;
+}
+
+html[data-theme='dark'] .live-share-toggle small,
+html[data-theme='dark'] .live-share-status,
+html[data-theme='dark'] .live-tracker-meta {
+  color: #a9bdb0;
+}
+
+html[data-theme='dark'] .live-share-status.is-active {
+  color: #8fe0ad;
+}
+
+html[data-theme='dark'] .live-share-status.is-denied,
+html[data-theme='dark'] .live-share-status.is-error,
+html[data-theme='dark'] .live-share-status.is-unsupported {
+  color: #ff9a8f;
+}
+
+html[data-theme='dark'] .task-detail-hint.is-success,
+html[data-theme='dark'] .live-badge {
+  background: #173a27;
+  color: #a6e3bd;
+}
+
+html[data-theme='dark'] .live-badge.is-stale {
+  background: #3a2f10;
+  color: #f3dc94;
+}

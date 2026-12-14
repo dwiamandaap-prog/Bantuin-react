@@ -1,0 +1,816 @@
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-primary: #245b43;
+  --brand-primary-hover: #194630;
+  --brand-secondary: #e69a42;
+  --brand-soft: #e8f0e8;
+
+  /* Light theme */
+  --theme-page: #f7f8f1;
+  --theme-surface: #ffffff;
+  --theme-surface-raised: #f8faf7;
+  --theme-surface-muted: #eef3ed;
+  --theme-border: #e8ece6;
+  --theme-text: #253b30;
+  --theme-secondary: #52645a;
+  --theme-muted: #718076;
+  --theme-accent: #245b43;
+  --theme-accent-soft: #e8f0e8;
+
+  /* Typography */
+  --font-family-base: Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+
+  /* Shape and elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(37, 59, 48, 0.06);
+  --shadow-md: 0 4px 14px rgba(37, 59, 48, 0.08);
+
+  --transition-base: 160ms ease;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --theme-page: #101713;
+  --theme-surface: #18211b;
+  --theme-surface-raised: #1e2a22;
+  --theme-surface-muted: #222f26;
+  --theme-border: #34443a;
+  --theme-text: #e4ece6;
+  --theme-secondary: #bbc8be;
+  --theme-muted: #96a59a;
+  --theme-accent: #83c99d;
+  --theme-accent-soft: #263d2e;
+}
+
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --theme-page: #101713;
+  --theme-surface: #18211b;
+  --theme-surface-raised: #1e2a22;
+  --theme-surface-muted: #222f26;
+  --theme-border: #34443a;
+  --theme-text: #e4ece6;
+  --theme-secondary: #bbc8be;
+  --theme-muted: #96a59a;
+  --theme-accent: #83c99d;
+  --theme-accent-soft: #263d2e;
+}
+
+html[data-theme='dark'] body,
+html[data-theme='dark'] .profile-page,
+html[data-theme='dark'] .admin-app {
+  background: var(--theme-page);
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] .main-content,
+html[data-theme='dark'] .feed,
+html[data-theme='dark'] .messages-page,
+html[data-theme='dark'] .profile-page-header,
+html[data-theme='dark'] .profile-side-card,
+html[data-theme='dark'] .profile-information-card,
+html[data-theme='dark'] .post-card,
+html[data-theme='dark'] .recommendation-card,
+html[data-theme='dark'] .page-placeholder,
+html[data-theme='dark'] .auth-page,
+html[data-theme='dark'] .auth-form-panel,
+html[data-theme='dark'] .conversation-sidebar,
+html[data-theme='dark'] .chat-panel,
+html[data-theme='dark'] .chat-compose,
+html[data-theme='dark'] .chat-message-bubble,
+html[data-theme='dark'] .create-modal,
+html[data-theme='dark'] .admin-sidebar,
+html[data-theme='dark'] .admin-stat-card,
+html[data-theme='dark'] .admin-panel-card,
+html[data-theme='dark'] .admin-account-badge,
+html[data-theme='dark'] .admin-report-item,
+html[data-theme='dark'] .profile-history-item,
+html[data-theme='dark'] .profile-notification-options,
+html[data-theme='dark'] .profile-help-list,
+html[data-theme='dark'] .profile-checklist,
+html[data-theme='dark'] .profile-account-details {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] .demo-account-toolbar,
+html[data-theme='dark'] .post-information,
+html[data-theme='dark'] .payment-management,
+html[data-theme='dark'] .profile-settings-note,
+html[data-theme='dark'] .profile-security-notice,
+html[data-theme='dark'] .profile-activity-card,
+html[data-theme='dark'] .profile-history-stat,
+html[data-theme='dark'] .profile-history-empty,
+html[data-theme='dark'] .conversation-item:hover,
+html[data-theme='dark'] .conversation-item.active,
+html[data-theme='dark'] .chat-messages,
+html[data-theme='dark'] .chat-job-context,
+html[data-theme='dark'] .chat-message-row.mine .chat-message-bubble,
+html[data-theme='dark'] .admin-demo-notice,
+html[data-theme='dark'] .admin-guidance-card,
+html[data-theme='dark'] .admin-demo-indicator,
+html[data-theme='dark'] .admin-nav-link:hover,
+html[data-theme='dark'] .admin-nav-link.active,
+html[data-theme='dark'] .profile-menu-item:hover,
+html[data-theme='dark'] .profile-menu-item.active,
+html[data-theme='dark'] .sidebar-link:hover,
+html[data-theme='dark'] .sidebar-link.active {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface-muted);
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] .demo-account-toolbar {
+  border-bottom-color: var(--theme-border);
+}
+
+html[data-theme='dark'] .demo-account-toolbar select,
+html[data-theme='dark'] .explore-search,
+html[data-theme='dark'] .profile-form-grid input,
+html[data-theme='dark'] .create-modal-body input,
+html[data-theme='dark'] .create-modal-body select,
+html[data-theme='dark'] .create-modal-body textarea,
+html[data-theme='dark'] .chat-compose input,
+html[data-theme='dark'] .auth-form input,
+html[data-theme='dark'] .admin-search input,
+html[data-theme='dark'] .admin-filter-tabs button,
+html[data-theme='dark'] .profile-edit-button,
+html[data-theme='dark'] .profile-cancel-button,
+html[data-theme='dark'] .secondary-action,
+html[data-theme='dark'] .cancel-button,
+html[data-theme='dark'] .auth-google-button,
+html[data-theme='dark'] .auth-secondary-button,
+html[data-theme='dark'] .message-action {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface-raised);
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] :is(input, textarea, select)::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+html[data-theme='dark'] .profile-form-grid input:disabled {
+  background-color: var(--theme-surface-muted);
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] :is(
+  .feed-header h2,
+  .posts-heading h3,
+  .category-heading strong,
+  .post-name strong,
+  .post-content h3,
+  .post-reward strong,
+  .recommendation-card > strong,
+  .right-sidebar-heading h3,
+  .profile-page-header h2,
+  .profile-identity h3,
+  .profile-settings-heading h3,
+  .profile-account-details dd,
+  .profile-notification-option strong,
+  .profile-security-notice strong,
+  .profile-help-list summary,
+  .profile-information-header h3,
+  .profile-activity-heading h3,
+  .profile-activity-card strong,
+  .profile-history-stat strong,
+  .profile-history-item h4,
+  .profile-history-empty h4,
+  .create-modal-header h5,
+  .create-modal-body label,
+  .payment-total-preview strong,
+  .payment-total-preview .payment-total,
+  .messages-page-header h2,
+  .conversation-sidebar-heading h3,
+  .conversation-copy strong,
+  .chat-header strong,
+  .chat-message-bubble p,
+  .chat-job-context strong,
+  .chat-first-message strong,
+  .chat-select-state h3,
+  .page-placeholder h1,
+  .auth-form-wrap > h2,
+  .auth-otp-email strong,
+  .admin-page-header h1,
+  .admin-panel-heading h3,
+  .admin-guidance-card h3,
+  .admin-stat-card > strong,
+  .admin-review-row strong,
+  .admin-report-copy strong,
+  .admin-report-copy > div,
+  .admin-table td strong,
+  .admin-table th
+) {
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] :is(
+  .feed-header p,
+  .category-heading span,
+  .posts-heading p,
+  .post-description,
+  .post-time,
+  .post-user > span,
+  .post-information,
+  .information-item,
+  .post-reward span,
+  .post-social,
+  .account-rating,
+  .no-rating,
+  .demo-data-note,
+  .right-sidebar-heading p,
+  .recommendation-location,
+  .recommendation-empty,
+  .demo-account-toolbar > div span,
+  .demo-account-toolbar strong,
+  .demo-account-toolbar label span,
+  .profile-identity p,
+  .profile-menu-item,
+  .profile-settings-heading p,
+  .profile-account-details dt,
+  .profile-settings-note,
+  .profile-security-notice p,
+  .profile-notification-option small,
+  .profile-help-list details p,
+  .profile-information-header p,
+  .profile-form-grid label,
+  .profile-activity-heading p,
+  .profile-activity-card span,
+  .profile-history-stat span,
+  .profile-history-description,
+  .profile-history-details,
+  .profile-history-category,
+  .profile-history-empty p,
+  .priority-form-note,
+  .payment-total-preview,
+  .messages-page-header p,
+  .conversation-item,
+  .conversation-copy small,
+  .conversation-copy > span,
+  .conversation-empty,
+  .chat-header span,
+  .chat-header small,
+  .chat-job-context,
+  .chat-message-bubble time,
+  .messages-demo-note,
+  .page-placeholder > p,
+  .page-placeholder .page-placeholder-note,
+  .auth-intro,
+  .auth-form > label,
+  .auth-divider,
+  .auth-switch,
+  .auth-otp-email,
+  .auth-back-link,
+  .auth-text-button,
+  .auth-demo-disclaimer,
+  .admin-eyebrow,
+  .admin-demo-indicator,
+  .admin-stat-label,
+  .admin-panel-heading p,
+  .admin-guidance-card p,
+  .admin-review-row small,
+  .admin-report-copy small,
+  .admin-report-copy > div span,
+  .admin-report-copy p,
+  .admin-table td,
+  .admin-table td small,
+  .admin-empty-state
+) {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] :is(
+  .sidebar-brand,
+  .sidebar-link,
+  .recommendation-category,
+  .recommendation-price,
+  .recommendation-more,
+  .post-category,
+  .post-reward strong,
+  .profile-completion-meter-label strong,
+  .profile-identity .profile-verification,
+  .profile-menu-item i,
+  .profile-menu-item.active,
+  .profile-history-status,
+  .profile-history-empty > i,
+  .profile-help-list a,
+  .profile-email-note,
+  .profile-settings-link-button,
+  .conversation-copy > .conversation-demo-badge,
+  .chat-header .chat-demo-label,
+  .message-action,
+  .auth-switch a,
+  .auth-forgot-link,
+  .auth-text-button:hover,
+  .admin-brand,
+  .admin-brand small,
+  .admin-nav-link:hover,
+  .admin-nav-link.active,
+  .admin-stat-card > button,
+  .admin-table-action
+) {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .sidebar-brand span,
+html[data-theme='dark'] .admin-brand span {
+  color: #e6ad58;
+}
+
+html[data-theme='dark'] .post-category,
+html[data-theme='dark'] .category-chip,
+html[data-theme='dark'] .profile-verification,
+html[data-theme='dark'] .profile-menu-item.active,
+html[data-theme='dark'] .profile-notification-option,
+html[data-theme='dark'] .conversation-avatar,
+html[data-theme='dark'] .conversation-sidebar-heading > span,
+html[data-theme='dark'] .conversation-copy > .conversation-demo-badge,
+html[data-theme='dark'] .admin-brand small,
+html[data-theme='dark'] .admin-stat-icon,
+html[data-theme='dark'] .admin-review-icon,
+html[data-theme='dark'] .admin-guidance-icon,
+html[data-theme='dark'] .admin-report-icon,
+html[data-theme='dark'] .profile-avatar-large {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .feed-tabs,
+html[data-theme='dark'] .feed-tab,
+html[data-theme='dark'] .posts-heading,
+html[data-theme='dark'] .demo-data-note,
+html[data-theme='dark'] .post-social,
+html[data-theme='dark'] .job-management,
+html[data-theme='dark'] .profile-identity,
+html[data-theme='dark'] .profile-activity,
+html[data-theme='dark'] .profile-summary,
+html[data-theme='dark'] .profile-checklist li,
+html[data-theme='dark'] .profile-account-details > div,
+html[data-theme='dark'] .profile-help-list details,
+html[data-theme='dark'] .profile-notification-option,
+html[data-theme='dark'] .messages-page-header,
+html[data-theme='dark'] .messages-workspace,
+html[data-theme='dark'] .conversation-sidebar-heading,
+html[data-theme='dark'] .conversation-item,
+html[data-theme='dark'] .chat-header,
+html[data-theme='dark'] .chat-compose,
+.create-modal-header,
+.create-modal-footer,
+html[data-theme='dark'] .admin-sidebar,
+html[data-theme='dark'] .admin-sidebar-footer,
+html[data-theme='dark'] .admin-table th,
+html[data-theme='dark'] .admin-table td {
+  border-color: var(--theme-border);
+}
+
+html[data-theme='dark'] .post-card,
+html[data-theme='dark'] .recommendation-card,
+html[data-theme='dark'] .profile-activity-card,
+html[data-theme='dark'] .profile-history-stat,
+html[data-theme='dark'] .profile-history-item,
+html[data-theme='dark'] .conversation-item,
+html[data-theme='dark'] .admin-stat-card,
+html[data-theme='dark'] .admin-panel-card {
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .feed-tabs,
+html[data-theme='dark'] .feed-tab,
+html[data-theme='dark'] .posts-heading,
+html[data-theme='dark'] .explore-search,
+html[data-theme='dark'] .post-social,
+html[data-theme='dark'] .profile-identity,
+html[data-theme='dark'] .profile-activity,
+html[data-theme='dark'] .messages-page-header,
+html[data-theme='dark'] .messages-workspace,
+html[data-theme='dark'] .conversation-sidebar-heading,
+html[data-theme='dark'] .chat-header,
+html[data-theme='dark'] .chat-compose,
+html[data-theme='dark'] .admin-sidebar-footer {
+  border-bottom-color: var(--theme-border);
+  border-top-color: var(--theme-border);
+}
+
+html[data-theme='dark'] .feed-tab.active,
+html[data-theme='dark'] .feed-tab:hover {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .post-avatar,
+html[data-theme='dark'] .profile-avatar-large,
+html[data-theme='dark'] .profile-history-empty,
+html[data-theme='dark'] .empty-feed,
+html[data-theme='dark'] .conversation-empty,
+html[data-theme='dark'] .chat-select-state,
+html[data-theme='dark'] .chat-first-message,
+html[data-theme='dark'] .admin-empty-state,
+html[data-theme='dark'] .auth-field-hint {
+  color: var(--theme-muted);
+}
+
+html[data-theme='dark'] .post-avatar,
+html[data-theme='dark'] .profile-avatar-large {
+  background: var(--theme-accent-soft);
+}
+
+html[data-theme='dark'] .sidebar-menu .sidebar-link.active,
+html[data-theme='dark'] .sidebar-menu .sidebar-link:hover,
+html[data-theme='dark'] .profile-menu-item:hover,
+html[data-theme='dark'] .profile-menu-item.active,
+html[data-theme='dark'] .admin-nav-link:hover,
+html[data-theme='dark'] .admin-nav-link.active,
+html[data-theme='dark'] .conversation-item.active,
+html[data-theme='dark'] .conversation-item:hover {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .category-chip.selected,
+html[data-theme='dark'] .create-job-button,
+html[data-theme='dark'] .apply-button,
+html[data-theme='dark'] .primary-action,
+html[data-theme='dark'] .profile-settings-link-button,
+html[data-theme='dark'] .profile-save-button,
+html[data-theme='dark'] .publish-button,
+html[data-theme='dark'] .auth-submit-button,
+html[data-theme='dark'] .chat-compose button {
+  border-color: #39835e;
+  background-color: #245b43;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .profile-settings-link-button:hover,
+html[data-theme='dark'] .create-job-button:hover,
+html[data-theme='dark'] .apply-button:hover,
+html[data-theme='dark'] .primary-action:hover,
+html[data-theme='dark'] .publish-button:hover,
+html[data-theme='dark'] .auth-submit-button:hover,
+html[data-theme='dark'] .chat-compose button:hover {
+  background-color: #317654;
+}
+
+html[data-theme='dark'] .priority-notice {
+  border-color: #675331;
+  background: #302819;
+  color: #f0d7a3;
+}
+
+html[data-theme='dark'] .priority-notice > span,
+html[data-theme='dark'] .priority-notice-total {
+  color: #d7c49c;
+}
+
+html[data-theme='dark'] .priority-notice-awaiting_confirmation,
+html[data-theme='dark'] .priority-notice-earned,
+html[data-theme='dark'] .auth-notice {
+  border-color: #3b5b43;
+  background: #1c3022;
+  color: #b5d7bd;
+}
+
+html[data-theme='dark'] .priority-notice-expired,
+html[data-theme='dark'] .demo-storage-warning,
+html[data-theme='dark'] .admin-storage-warning {
+  border-color: #68413c;
+  background: #321f1d;
+  color: #efb8b0;
+}
+
+html[data-theme='dark'] .admin-table,
+html[data-theme='dark'] .admin-table tbody tr,
+html[data-theme='dark'] .admin-table td,
+html[data-theme='dark'] .admin-table th {
+  background-color: var(--theme-surface);
+}
+
+html[data-theme='dark'] .admin-table tbody tr:hover,
+html[data-theme='dark'] .auth-google-button:hover,
+html[data-theme='dark'] .auth-secondary-button:hover,
+html[data-theme='dark'] .secondary-action:hover,
+html[data-theme='dark'] .message-action:hover {
+  background-color: var(--theme-surface-muted);
+}
+
+html[data-theme='dark'] .admin-filter-tabs button.active,
+html[data-theme='dark'] .admin-table-action {
+  border-color: var(--theme-border);
+  background-color: var(--theme-accent-soft);
+}
+
+html[data-theme='dark'] .theme-setting-option {
+  border-color: var(--theme-border);
+  background: var(--theme-surface-raised);
+}
+
+.theme-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: 0 0 46px;
+  border: 1px solid #cbd6cc;
+  border-radius: 999px;
+  padding: 2px;
+  background: #e5ebe5;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.theme-switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms ease;
+}
+
+.theme-switch[aria-checked='true'] {
+  border-color: #245b43;
+  background: #245b43;
+}
+
+.theme-switch[aria-checked='true'] span {
+  transform: translateX(20px);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid #39835e;
+  outline-offset: 3px;
+}
+
+html[data-theme='dark'] .theme-switch:not([aria-checked='true']) {
+  border-color: var(--theme-border);
+  background: var(--theme-surface-muted);
+}
+
+html[data-theme='dark'] .feed-tabs,
+html[data-theme='dark'] .feed-tab,
+html[data-theme='dark'] .category-section,
+html[data-theme='dark'] .category-chip {
+  background-color: var(--theme-surface-raised);
+}
+
+html[data-theme='dark'] .feed-tab {
+  color: var(--theme-muted);
+}
+
+html[data-theme='dark'] .feed-tab:hover,
+html[data-theme='dark'] .category-chip:hover {
+  background-color: var(--theme-surface-muted);
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .category-chip {
+  border-color: var(--theme-border);
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .category-chip.selected,
+html[data-theme='dark'] .home-auth-actions .home-auth-register {
+  border-color: #39835e;
+  background-color: #245b43;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .posts-count,
+html[data-theme='dark'] .nav-count-badge,
+html[data-theme='dark'] .home-demo-session,
+html[data-theme='dark'] .home-preview-icon {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .home-preview-banner {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface-raised);
+}
+
+html[data-theme='dark'] .home-preview-banner strong {
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] .home-preview-banner p,
+html[data-theme='dark'] .home-preview-banner > a,
+html[data-theme='dark'] .home-auth-actions a {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .profile-menu-item {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .profile-menu-item:hover,
+html[data-theme='dark'] .profile-menu-item.active {
+  background-color: var(--theme-accent-soft);
+}
+
+html[data-theme='dark'] .mobile-top-bar,
+html[data-theme='dark'] .mobile-nav {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface);
+}
+
+html[data-theme='dark'] .mobile-top-action,
+html[data-theme='dark'] .mobile-nav-item {
+  color: var(--theme-muted);
+}
+
+html[data-theme='dark'] .mobile-top-brand {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .mobile-top-brand span {
+  color: #e6ad58;
+}
+
+html[data-theme='dark'] .mobile-nav-item.active,
+html[data-theme='dark'] .mobile-top-action.active {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .mobile-chat-count {
+  border-color: var(--theme-surface);
+  background-color: var(--theme-surface-muted);
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .mobile-chat-count.has-conversations {
+  background-color: #245b43;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .owner-application,
+html[data-theme='dark'] .payment-total-preview,
+html[data-theme='dark'] .profile-notification-option {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface-raised);
+}
+
+html[data-theme='dark'] .payment-total-preview,
+html[data-theme='dark'] .priority-notice-awaiting_confirmation > span,
+html[data-theme='dark'] .priority-notice-earned > span,
+html[data-theme='dark'] .priority-notice-awaiting_confirmation .priority-notice-total,
+html[data-theme='dark'] .priority-notice-earned .priority-notice-total {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .payment-total-preview strong,
+html[data-theme='dark'] .payment-total-preview .payment-total {
+  color: var(--theme-text);
+}
+
+html[data-theme='dark'] .profile-settings-link-button,
+html[data-theme='dark'] .profile-save-button,
+html[data-theme='dark'] .profile-edit-button:hover,
+html[data-theme='dark'] .profile-cancel-button:hover,
+html[data-theme='dark'] .secondary-action:hover,
+html[data-theme='dark'] .message-action:hover {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .profile-save-button,
+html[data-theme='dark'] .profile-settings-link-button {
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .profile-page-header {
+  border-bottom-color: var(--theme-border);
+}
+
+html[data-theme='dark'] .admin-table tbody tr:nth-child(even),
+html[data-theme='dark'] .admin-table tbody tr:hover {
+  background-color: var(--theme-surface-raised);
+}
+
+html[data-theme='dark'] .admin-table-action:hover {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .admin-status {
+  background-color: var(--theme-surface-muted);
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .admin-status-active {
+  background-color: #1c3022;
+  color: #a9d8b5;
+}
+
+html[data-theme='dark'] .admin-status-review {
+  background-color: #302819;
+  color: #f0d7a3;
+}
+
+html[data-theme='dark'] .admin-status-suspended {
+  background-color: #321f1d;
+  color: #efb8b0;
+}
+
+html[data-theme='dark'] .auth-divider::before,
+html[data-theme='dark'] .auth-divider::after {
+  background-color: var(--theme-border);
+}
+
+html[data-theme='dark'] .auth-brand-panel {
+  background-color: #173c2b;
+}
+
+html[data-theme='dark'] .create-modal-header button {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .auth-back-link,
+html[data-theme='dark'] .auth-text-button,
+html[data-theme='dark'] .profile-cancel-button,
+html[data-theme='dark'] .profile-edit-button,
+html[data-theme='dark'] .secondary-action,
+html[data-theme='dark'] .cancel-button,
+html[data-theme='dark'] .auth-google-button,
+html[data-theme='dark'] .auth-secondary-button,
+html[data-theme='dark'] .message-action {
+  color: var(--theme-secondary);
+}
+
+html[data-theme='dark'] .profile-edit-button,
+html[data-theme='dark'] .profile-cancel-button,
+html[data-theme='dark'] .secondary-action,
+html[data-theme='dark'] .cancel-button,
+html[data-theme='dark'] .auth-google-button,
+html[data-theme='dark'] .auth-secondary-button,
+html[data-theme='dark'] .message-action {
+  background-color: var(--theme-surface-raised);
+}
+
+html[data-theme='dark'] .job-status-open,
+html[data-theme='dark'] .application-status-accepted,
+html[data-theme='dark'] .application-status-completed,
+html[data-theme='dark'] .available-status,
+html[data-theme='dark'] .transaction-rating-saved .transaction-rating-stars,
+html[data-theme='dark'] .rating-star {
+  color: var(--theme-accent);
+}
+
+html[data-theme='dark'] .application-status-awaiting_confirmation,
+html[data-theme='dark'] .job-status-in_progress,
+html[data-theme='dark'] .job-status-payment_pending,
+html[data-theme='dark'] .job-status-awaiting_confirmation {
+  color: #e7c27c;
+}
+
+html[data-theme='dark'] .job-status-cancelled,
+html[data-theme='dark'] .application-status-rejected,
+html[data-theme='dark'] .application-status-cancelled {
+  color: #e99b92;
+}
+
+
+/* Accessible typography preferences: all fixed-pixel text declarations use --font-scale. */
+html[data-font-size='small'] { font-size: 16px; --font-scale: 1; }
+html[data-font-size='medium'] { font-size: 17px; --font-scale: 1.06; }
+html[data-font-size='large'] { font-size: 18px; --font-scale: 1.14; }
+html[data-font-size='small'] body { font-size: 16px; }
+html[data-font-size='medium'] body { font-size: 17px; }
+html[data-font-size='large'] body { font-size: 18px; }
+
+/* Global font preference applies consistently to controls and nested pages. */
+html[data-font-size="small"]{font-size:14px;--font-scale:.9}html[data-font-size="medium"]{font-size:16px;--font-scale:1}html[data-font-size="large"]{font-size:18px;--font-scale:1.12}html[data-font-size="small"] body,html[data-font-size="medium"] body,html[data-font-size="large"] body{font-size:1rem}html[data-font-size] button,html[data-font-size] input,html[data-font-size] select,html[data-font-size] textarea{font-size:inherit}
+
+/* Consistent, subtle interaction feedback. */
+button,a,.post-card,.admin-panel-card,.wallet-panel{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}button:active{transform:translateY(1px)}.post-card:hover{box-shadow:0 8px 24px rgba(20,50,35,.07)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Revisi 10: typography scale is shared by public, member, and admin screens. */
+html[data-font-size='small'] { --font-scale: 1; font-size: 16px; }
+html[data-font-size='medium'] { --font-scale: 1.1; font-size: 17px; }
+html[data-font-size='large'] { --font-scale: 1.22; font-size: 19px; }
+html[data-font-size] body { font-size: 1rem; }
+html[data-font-size] button,
+html[data-font-size] input,
+html[data-font-size] select,
+html[data-font-size] textarea { font-family: inherit; font-size: inherit; }
+
+/* Lightweight page and component motion; respects reduced-motion preferences. */
+@keyframes bantuin-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.feed, .profile-page, .messages-page, .admin-main, .wallet-page { animation: bantuin-fade-up .24s ease-out both; }
+.post-card, .admin-stat-card, .admin-panel-card, .wallet-panel, .notification-item { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.post-card:hover, .admin-stat-card:hover, .wallet-panel:hover { transform: translateY(-2px); }
+.empty-feed, .conversation-empty, .chat-select-state, .admin-empty-state { position: relative; }
+.empty-feed > i, .conversation-empty > i, .chat-select-state > i { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; border-radius: 22px; background: var(--theme-accent-soft); color: var(--theme-accent); font-size: 28px; }
+@media (prefers-reduced-motion: reduce) { .feed, .profile-page, .messages-page, .admin-main, .wallet-page { animation: none; } }

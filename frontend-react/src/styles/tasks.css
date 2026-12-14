@@ -1,0 +1,415 @@
+/* ===== Tombol + melayang (buat tugas) ===== */
+.fab-create {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #245b43;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(24, 65, 45, 0.32);
+  font-size: 26px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.fab-create:hover {
+  background: #194630;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.fab-create:focus-visible {
+  outline: 3px solid #91b9a1;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .fab-create {
+    right: 16px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* Toast bergeser agar tidak tertutup tombol + */
+body .toast-region {
+  right: 100px;
+}
+
+@media (max-width: 900px) {
+  body .toast-region {
+    left: 16px;
+    right: 82px;
+    width: auto;
+  }
+}
+
+/* ===== Lencana & kartu ===== */
+.post-avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.task-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #e5f4ea;
+  color: #1f5a38;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.task-pay-badge.is-cash {
+  background: #fff1cc;
+  color: #7a5600;
+}
+
+.task-card-role {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eef1ff;
+  color: #3a4a9a;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.task-card-attention {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border: 1px solid #f0d58a;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #6b5200;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.job-status-completed {
+  color: #1f7a45;
+}
+
+/* ===== Daftar ===== */
+.feed-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #dfe6df;
+  border-radius: 50%;
+  background: transparent;
+  color: #52645a;
+  cursor: pointer;
+}
+
+.feed-refresh:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.feed-load-more,
+.feed-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto;
+  padding: 10px 18px;
+  border: 1px solid #245b43;
+  border-radius: 999px;
+  background: transparent;
+  color: #245b43;
+  font: inherit;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.feed-load-more {
+  display: flex;
+  width: fit-content;
+}
+
+.feed-load-more:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.feed-inline-note,
+.feed-inline-error {
+  margin: 6px 0;
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.feed-inline-note {
+  color: #52645a;
+}
+
+.feed-inline-error {
+  color: #c0392b;
+}
+
+.my-jobs-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+/* ===== Detail tugas ===== */
+.task-detail-map {
+  margin-top: 18px;
+}
+
+.task-action-panel {
+  margin-top: 18px;
+}
+
+.task-detail-hint {
+  margin: 0 0 10px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f1f5f0;
+  color: #384b3f;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.55;
+}
+
+.task-detail-hint.is-warning {
+  background: #fff8e1;
+  color: #6b5200;
+}
+
+.task-danger-button {
+  border-color: #e3b5af;
+  color: #b3392b;
+}
+
+.task-status-open {
+  background: #e5f4ea;
+  color: #1f5a38;
+}
+
+.task-status-waiting {
+  background: #fff1cc;
+  color: #7a5600;
+}
+
+.task-status-active,
+.task-status-review {
+  background: #e3efff;
+  color: #1f4f8a;
+}
+
+.task-status-done {
+  background: #d9f0e0;
+  color: #17612f;
+}
+
+.task-status-danger {
+  background: #fde5e2;
+  color: #a02f22;
+}
+
+/* ===== Form buat tugas ===== */
+.task-use-suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 4px;
+  padding: 8px 12px;
+  border: 1px dashed #245b43;
+  border-radius: 8px;
+  background: transparent;
+  color: #245b43;
+  font: inherit;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-options {
+  display: grid;
+  gap: 10px;
+}
+
+.payment-option {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #dfe6df;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.payment-option strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.payment-option span {
+  color: #52645a;
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.payment-option em {
+  color: #b3392b;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-style: normal;
+  font-weight: 700;
+}
+
+.payment-option.selected {
+  border-color: #245b43;
+  background: #eef6f0;
+  box-shadow: 0 0 0 1px #245b43 inset;
+}
+
+.payment-option.is-limited:not(.selected) {
+  opacity: 0.75;
+}
+
+.task-review-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.task-review-list > div {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid #e3ebe2;
+  border-radius: 8px;
+}
+
+.task-review-list dt {
+  color: #829087;
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.task-review-list dd {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+/* ===== Mode gelap ===== */
+html[data-theme='dark'] .task-pay-badge {
+  background: #173a27;
+  color: #a6e3bd;
+}
+
+html[data-theme='dark'] .task-pay-badge.is-cash {
+  background: #3a2f10;
+  color: #f3dc94;
+}
+
+html[data-theme='dark'] .task-card-role {
+  background: #232a52;
+  color: #b9c3ff;
+}
+
+html[data-theme='dark'] .task-card-attention,
+html[data-theme='dark'] .task-detail-hint.is-warning {
+  border-color: #6b5a1f;
+  background: #2b2410;
+  color: #f3dc94;
+}
+
+html[data-theme='dark'] .task-detail-hint {
+  background: #1f2923;
+  color: #cfe0d4;
+}
+
+html[data-theme='dark'] .feed-refresh {
+  border-color: #2f3d34;
+  color: #cfe0d4;
+}
+
+html[data-theme='dark'] .feed-load-more,
+html[data-theme='dark'] .feed-retry-button,
+html[data-theme='dark'] .task-use-suggestion {
+  border-color: #6fbf93;
+  color: #8fe0ad;
+}
+
+html[data-theme='dark'] .feed-inline-note {
+  color: #a9bdb0;
+}
+
+html[data-theme='dark'] .feed-inline-error {
+  color: #ff9a8f;
+}
+
+html[data-theme='dark'] .task-status-open {
+  background: #173a27;
+  color: #a6e3bd;
+}
+
+html[data-theme='dark'] .task-status-waiting {
+  background: #3a2f10;
+  color: #f3dc94;
+}
+
+html[data-theme='dark'] .task-status-active,
+html[data-theme='dark'] .task-status-review {
+  background: #14304f;
+  color: #a9d0ff;
+}
+
+html[data-theme='dark'] .task-status-done {
+  background: #14402a;
+  color: #9ee6b8;
+}
+
+html[data-theme='dark'] .task-status-danger {
+  background: #4a1f1a;
+  color: #ffb4aa;
+}
+
+html[data-theme='dark'] .payment-option {
+  border-color: #2f3d34;
+}
+
+html[data-theme='dark'] .payment-option span {
+  color: #a9bdb0;
+}
+
+html[data-theme='dark'] .payment-option.selected {
+  border-color: #6fbf93;
+  background: #172a20;
+  box-shadow: 0 0 0 1px #6fbf93 inset;
+}
+
+html[data-theme='dark'] .task-review-list > div {
+  border-color: #2f3d34;
+}
+
+html[data-theme='dark'] .task-danger-button {
+  border-color: #6b2f29;
+  color: #ff9a8f;
+}

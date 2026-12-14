@@ -1,0 +1,89 @@
+.toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 2000;
+  display: grid;
+  gap: 10px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #dce8dd;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #253b30;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.5;
+  pointer-events: auto;
+  animation: toast-in 0.18s ease-out;
+}
+
+.toast > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.toast-success i:first-child {
+  color: #1f7a45;
+}
+
+.toast-error {
+  border-color: #f0c4be;
+}
+
+.toast-error i:first-child {
+  color: #c0392b;
+}
+
+.toast-info i:first-child {
+  color: #2f6fb3;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme='dark'] .toast {
+  border-color: #2f3d34;
+  background: #1c2620;
+  color: #e5efe8;
+}
+
+html[data-theme='dark'] .toast-error {
+  border-color: #6b2f29;
+}
+
+/* Naik di atas navigasi bawah pada layar ponsel */
+@media (max-width: 900px) {
+  .toast-region {
+    right: 16px;
+    bottom: 84px;
+  }
+}

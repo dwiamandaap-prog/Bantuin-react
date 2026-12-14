@@ -1,0 +1,150 @@
+.task-map-wrap { position: relative; }
+
+.task-map-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+}
+
+.task-map-toolbar button {
+  padding: 6px 10px;
+  border: 1px solid var(--theme-border, #e8ece6);
+  border-radius: 999px;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-text, #253b30);
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.task-map-toolbar button.is-on {
+  background: var(--brand-primary, #245b43);
+  border-color: transparent;
+  color: #fff;
+}
+
+.task-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0 0;
+  color: var(--theme-secondary, #52645a);
+  font-size: 12px;
+}
+
+.task-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.legend-dot.is-runner { background: #2563eb; width: 12px; height: 12px; }
+
+/* Pin A/B di peta */
+.task-pin { background: transparent; border: 0; }
+
+.task-pin-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: rotate(-45deg);
+}
+
+.task-pin-body b { font-size: 14px; transform: rotate(45deg); }
+
+/* Daftar titik lokasi */
+.task-points { display: grid; gap: 10px; margin-top: 14px; }
+
+.task-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--theme-border, #e8ece6);
+  border-radius: 12px;
+  background: var(--theme-surface, #fff);
+}
+
+.task-point-letter {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+}
+
+.task-point-copy { flex: 1; min-width: 0; }
+
+.task-point-copy small { display: block; color: var(--theme-muted, #718076); font-size: 11px; }
+.task-point-copy strong { display: block; overflow-wrap: anywhere; }
+.task-point-copy code { color: var(--theme-secondary, #52645a); font-size: 12px; }
+
+.task-point-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+
+.task-point-actions button,
+.task-point-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--theme-border, #e8ece6);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--theme-secondary, #52645a);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.task-point-actions button:hover,
+.task-point-actions a:hover { background: var(--theme-surface-muted, #eef3ed); }
+
+.task-point-missing {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff1cc;
+  color: #7a5600;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.live-warning {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff1cc;
+  color: #7a5600;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.live-coords { color: var(--theme-secondary, #52645a); font-size: 12px; }
+.live-coords a { margin-left: 6px; }
+
+html[data-theme='dark'] .task-point-missing,
+html[data-theme='dark'] .live-warning {
+  background: #3a2f10;
+  color: #f3dc94;
+}

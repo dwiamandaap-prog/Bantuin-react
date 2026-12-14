@@ -1,0 +1,27 @@
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-select{border:1px solid var(--theme-border);border-radius:10px;padding:9px 12px;background:var(--theme-surface-raised);color:var(--theme-text);font:inherit}
+.admin-state{padding:28px 0;text-align:center;color:var(--theme-muted)}
+.admin-state p{margin:0 0 10px}
+.admin-more{margin-top:14px;text-align:center}
+.admin-more button,.admin-state button{border:1px solid var(--theme-border);border-radius:10px;padding:9px 16px;background:var(--theme-surface);color:var(--theme-text);font:inherit;font-weight:600;cursor:pointer}
+.admin-more button:disabled,.admin-state button:disabled{opacity:.55;cursor:default}
+.admin-record-list{display:grid;gap:12px}
+.admin-record{display:grid;gap:10px;padding:16px;border:1px solid var(--theme-border);border-radius:12px;background:var(--theme-surface-raised);color:var(--theme-text)}
+.admin-record p{margin:0;overflow-wrap:anywhere}
+.admin-record-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.admin-record-head a{color:inherit;font-weight:700}
+.admin-meta{color:var(--theme-muted);font-size:.85rem}
+.admin-form-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.admin-field{display:grid;gap:6px;font-size:.85rem;font-weight:600}
+.admin-field input,.admin-field select,.admin-field textarea{border:1px solid var(--theme-border);border-radius:10px;padding:9px 12px;background:var(--theme-surface);color:var(--theme-text);font:inherit;min-width:0}
+.admin-field.grow{flex:1 1 220px}
+.admin-inline-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-evidence{display:flex;flex-wrap:wrap;gap:8px}
+.admin-evidence a{padding:5px 10px;border:1px solid var(--theme-border);border-radius:999px;background:var(--theme-surface);color:var(--theme-text);font-size:.82rem;text-decoration:none}
+.admin-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:6px 0}
+.admin-detail-grid span{display:block;color:var(--theme-muted);font-size:.8rem}
+.admin-detail-grid strong{display:block;margin-top:2px}
+.admin-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:var(--theme-muted);overflow-wrap:anywhere}
+.admin-table-action.is-danger{color:#b3402f;border-color:#b3402f}
+.admin-table-action:disabled{opacity:.55;cursor:default}
+.admin-hint{margin:0;padding:10px 12px;border-radius:10px;background:var(--theme-surface-muted);color:var(--theme-muted);font-size:.85rem}
