@@ -275,6 +275,10 @@ export function addDisputeEvidence(disputeId, files) {
   return http.post(`/disputes/${id(disputeId)}/evidence`, filesToFormData(files))
 }
 
+export function respondToDispute(disputeId, statement) {
+  return http.post(`/disputes/${id(disputeId)}/response`, { statement })
+}
+
 // =====================================================================
 // CHAT & NOTIFIKASI
 // =====================================================================

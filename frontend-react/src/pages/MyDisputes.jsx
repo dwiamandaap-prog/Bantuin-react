@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import ProfileLayout from '../components/ProfileLayout'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../hooks/useToast'
-import { addDisputeEvidence, getMyDisputes } from '../services/api'
+import { addDisputeEvidence, getMyDisputes, respondToDispute } from '../services/api'
 import {
   DISPUTE_STATUS_LABELS,
   evidenceHref,
@@ -22,15 +22,19 @@ function firstError(error) {
   return fieldMessage || error?.message || 'Terjadi kesalahan.'
 }
 
-function DisputeItem({ dispute, onUpdated }) {
+function DisputeItem({ dispute, userId, onUpdated }) {
   const toast = useToast()
   const [files, setFiles] = useState([])
   const [uploading, setUploading] = useState(false)
   const [inputKey, setInputKey] = useState(0)
+  const [statement, setStatement] = useState(dispute.counter_statement || '')
+  const [responding, setResponding] = useState(false)
 
   const isOpen = dispute.status !== 'resolved'
   const evidence = dispute.evidence_urls || []
   const task = dispute.task
+  const isRaiser = Number(dispute.raised_by) === Number(userId)
+  const hasResponse = Boolean(dispute.counter_statement)
 
   function handleFiles(event) {
     const selected = Array.from(event.target.files || [])
@@ -74,19 +78,57 @@ function DisputeItem({ dispute, onUpdated }) {
     }
   }
 
+  async function handleRespond(event) {
+    event.preventDefault()
+
+    if (statement.trim().length < 10) {
+      toast.error('Tulis tanggapanmu minimal 10 karakter.')
+      return
+    }
+
+    setResponding(true)
+
+    try {
+      const result = await respondToDispute(dispute.id, statement.trim())
+      onUpdated(dispute.id, result.data)
+      toast.success('Tanggapanmu disimpan. Admin akan membacanya sebelum memutuskan.')
+    } catch (error) {
+      toast.error(firstError(error))
+    } finally {
+      setResponding(false)
+    }
+  }
+
   return (
     <article className="rec-card">
       <div className="rec-head">
         <div>
           {task ? <Link to={`/pekerjaan/${task.id}`}>{task.title}</Link> : <strong>Tugas dihapus</strong>}
-          <p className="rec-meta">Diajukan {formatDateTime(dispute.created_at)}</p>
+          <p className="rec-meta">
+            {isRaiser ? 'Diajukan olehmu' : 'Diajukan oleh pihak lawan'} · {formatDateTime(dispute.created_at)}
+          </p>
         </div>
         <span className={`rec-badge ${isOpen ? 'is-open' : 'is-done'}`}>
           {DISPUTE_STATUS_LABELS[dispute.status] || dispute.status}
         </span>
       </div>
 
-      <p><strong>Alasan:</strong> {dispute.reason}</p>
+      <p>
+        <strong>{isRaiser ? 'Alasanmu:' : 'Alasan pihak lawan:'}</strong> {dispute.reason}
+      </p>
+
+      {hasResponse && (
+        <p className="rec-note">
+          <strong>{isRaiser ? 'Tanggapan pihak lawan' : 'Tanggapanmu'}</strong>
+          {dispute.counter_at && <span className="rec-meta"> · {formatDateTime(dispute.counter_at)}</span>}
+          <br />
+          {dispute.counter_statement}
+        </p>
+      )}
+
+      {isOpen && isRaiser && !hasResponse && (
+        <p className="rec-meta">Menunggu pihak lawan menuliskan tanggapannya.</p>
+      )}
 
       {evidence.length > 0 && (
         <div className="rec-evidence" aria-label="Bukti sengketa">
@@ -104,6 +146,34 @@ function DisputeItem({ dispute, onUpdated }) {
           {dispute.resolution_notes && <><br />Catatan: {dispute.resolution_notes}</>}
           {dispute.resolved_at && <><br /><span className="rec-meta">Diputuskan {formatDateTime(dispute.resolved_at)}</span></>}
         </p>
+      )}
+
+      {isOpen && !isRaiser && (
+        <form className="rec-respond" onSubmit={handleRespond}>
+          <p className="rec-meta">
+            {hasResponse
+              ? 'Kamu bisa memperbarui tanggapanmu selama sengketa belum diputuskan.'
+              : 'Tuliskan versi ceritamu agar admin bisa menilai dengan adil.'}
+          </p>
+          <textarea
+            rows={4}
+            maxLength={1000}
+            value={statement}
+            onChange={(event) => setStatement(event.target.value)}
+            placeholder="Ceritakan kejadian dari sudut pandangmu..."
+            disabled={responding}
+            aria-label="Tanggapanmu"
+          />
+          <div>
+            <button
+              type="submit"
+              className="rec-btn"
+              disabled={responding || statement.trim().length < 10}
+            >
+              {responding ? 'Menyimpan...' : hasResponse ? 'Perbarui tanggapan' : 'Kirim tanggapan'}
+            </button>
+          </div>
+        </form>
       )}
 
       {isOpen && (
@@ -189,7 +259,10 @@ function MyDisputes() {
       <div className="profile-information-header">
         <div>
           <h3>Sengketa Saya</h3>
-          <p>Pantau sengketa tugasmu dan tambahkan bukti selagi admin belum memutuskan.</p>
+          <p>
+            Pantau sengketa tugasmu, tuliskan tanggapan bila pihak lain mengajukan sengketa, dan tambahkan
+            bukti selagi admin belum memutuskan.
+          </p>
         </div>
       </div>
 
@@ -211,7 +284,12 @@ function MyDisputes() {
       {state === 'ready' && items.length > 0 && (
         <div className="rec-list">
           {items.map((dispute) => (
-            <DisputeItem dispute={dispute} onUpdated={handleUpdated} key={dispute.id} />
+            <DisputeItem
+              dispute={dispute}
+              userId={user?.id}
+              onUpdated={handleUpdated}
+              key={dispute.id}
+            />
           ))}
         </div>
       )}

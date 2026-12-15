@@ -20,3 +20,5 @@
 .rec-avatar img{width:100%;height:100%;object-fit:cover}
 .rec-empty{padding:24px 0;text-align:center;color:var(--theme-muted)}
 .rec-more{margin-top:14px;text-align:center}
+.rec-respond{display:grid;gap:8px}
+.rec-respond textarea{width:100%;border:1px solid var(--theme-border);border-radius:10px;padding:10px 12px;background:var(--theme-surface);color:var(--theme-text);font:inherit;resize:vertical}

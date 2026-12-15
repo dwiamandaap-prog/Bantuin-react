@@ -28,6 +28,11 @@ function DisputeCard({ dispute, onResolved }) {
   const isOpen = dispute.status !== 'resolved'
   const evidence = dispute.evidence_urls || []
 
+  // raised_by berupa objek {id, name} di respons admin; pihak lawan = peserta tugas lainnya.
+  const raiserId = dispute.raised_by && typeof dispute.raised_by === 'object' ? dispute.raised_by.id : dispute.raised_by
+  const counterName =
+    Number(raiserId) === Number(task.requester_id) ? task.runner?.name : task.requester?.name
+
   const [resolution, setResolution] = useState('refund_requester')
   const [percent, setPercent] = useState('50')
   const [notes, setNotes] = useState('')
@@ -45,7 +50,7 @@ function DisputeCard({ dispute, onResolved }) {
 
     const summary =
       resolution === 'split'
-        ? `${runnerPercent}% ke pelaksana dan ${100 - runnerPercent}% ke pemilik tugas`
+        ? `${runnerPercent}% ke pelaksana dan ${100 - runnerPercent}% ke wallet pemilik tugas`
         : RESOLUTION_LABELS[resolution].toLowerCase()
 
     if (!window.confirm(`Putuskan sengketa ini: ${summary}? Keputusan tidak dapat dibatalkan.`)) return
@@ -89,7 +94,19 @@ function DisputeCard({ dispute, onResolved }) {
         {payment && ` · Dana: ${payment.status}`}
       </p>
 
-      <p><strong>Alasan:</strong> {dispute.reason}</p>
+      <p><strong>Versi {personName(dispute.raised_by)} (pengaju):</strong> {dispute.reason}</p>
+
+      {dispute.counter_statement ? (
+        <p>
+          <strong>Versi {counterName || 'pihak lawan'} (tanggapan):</strong> {dispute.counter_statement}
+          {dispute.counter_at && <span className="admin-meta"> · {formatDateTime(dispute.counter_at)}</span>}
+        </p>
+      ) : (
+        <p className="admin-hint">
+          {counterName || 'Pihak lawan'} belum menulis tanggapan.
+          {isOpen && ' Pertimbangkan menunggu sebelum memutuskan.'}
+        </p>
+      )}
 
       {evidence.length > 0 && (
         <div className="admin-evidence" aria-label="Bukti sengketa">
@@ -123,7 +140,7 @@ function DisputeCard({ dispute, onResolved }) {
             <label className="admin-field">
               Keputusan
               <select value={resolution} onChange={(event) => setResolution(event.target.value)} disabled={busy}>
-                <option value="refund_requester">Kembalikan dana ke pemilik tugas</option>
+                <option value="refund_requester">Kembalikan dana ke wallet pemilik tugas</option>
                 <option value="release_runner">Teruskan dana ke pelaksana</option>
                 {!isCash && <option value="split">Bagi dana (split)</option>}
               </select>

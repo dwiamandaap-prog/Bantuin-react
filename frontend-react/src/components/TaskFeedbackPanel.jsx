@@ -3,7 +3,13 @@ import { Link } from 'react-router-dom'
 import ReportForm from './ReportForm'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../hooks/useToast'
-import { addDisputeEvidence, createDispute, rateTask, reportTask } from '../services/api'
+import {
+  addDisputeEvidence,
+  createDispute,
+  rateTask,
+  reportTask,
+  respondToDispute,
+} from '../services/api'
 import { formatDateTime, getTaskRole, isPaymentSecured } from '../utils/taskView'
 import '../styles/task-feedback.css'
 
@@ -177,25 +183,26 @@ function ReviewSection({ task, userId, counterpart, onTaskChange }) {
 // ---------------------------------------------------------------------
 
 const RESOLUTION_LABELS = {
-  refund_requester: 'Dana dikembalikan ke pemilik tugas.',
+  refund_requester: 'Dana dikembalikan ke wallet pemilik tugas.',
   release_runner: 'Dana diteruskan ke pelaksana.',
 }
 
 function describeResolution(dispute) {
   if (dispute.resolution === 'split') {
     const runnerPercent = Number(dispute.split_runner_percent) || 0
-    return `Dana dibagi: pelaksana ${runnerPercent}%, pemilik tugas ${100 - runnerPercent}%.`
+    return `Dana dibagi: pelaksana ${runnerPercent}%, pemilik tugas ${100 - runnerPercent}% (dikembalikan ke wallet).`
   }
 
   return RESOLUTION_LABELS[dispute.resolution] || 'Sengketa telah diputuskan admin.'
 }
 
-function DisputeSection({ task, canRaise, onTaskChange }) {
+function DisputeSection({ task, userId, counterpart, canRaise, onTaskChange }) {
   const toast = useToast()
   const dispute = task.dispute
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState('')
   const [files, setFiles] = useState([])
+  const [statement, setStatement] = useState(task.dispute?.counter_statement || '')
   const [busy, setBusy] = useState('')
 
   async function handleRaise(event) {
@@ -242,9 +249,33 @@ function DisputeSection({ task, canRaise, onTaskChange }) {
     }
   }
 
+  async function handleRespond(event) {
+    event.preventDefault()
+
+    if (statement.trim().length < 10) {
+      toast.error('Tulis tanggapanmu minimal 10 karakter.')
+      return
+    }
+
+    setBusy('respond')
+
+    try {
+      const result = await respondToDispute(dispute.id, statement.trim())
+      onTaskChange({ dispute: { ...dispute, ...result.data } })
+      toast.success('Tanggapanmu disimpan. Admin akan membacanya sebelum memutuskan.')
+    } catch (error) {
+      toast.error(firstError(error))
+    } finally {
+      setBusy('')
+    }
+  }
+
   if (dispute) {
     const resolved = dispute.status === 'resolved'
     const urls = dispute.evidence_urls || []
+    const isRaiser = Number(dispute.raised_by) === Number(userId)
+    const counterName = counterpart?.name || 'pihak lain'
+    const hasResponse = Boolean(dispute.counter_statement)
 
     return (
       <section className="fb-section">
@@ -257,9 +288,23 @@ function DisputeSection({ task, canRaise, onTaskChange }) {
         </p>
 
         <div className="fb-review">
-          <small>Alasan sengketa</small>
+          <small>{isRaiser ? 'Alasan sengketa yang kamu ajukan' : `Alasan sengketa dari ${counterName}`}</small>
           <p>{dispute.reason}</p>
         </div>
+
+        {hasResponse && (
+          <div className="fb-review is-received">
+            <small>
+              {isRaiser ? `Tanggapan dari ${counterName}` : 'Tanggapanmu'}
+              {dispute.counter_at && ` · ${formatDateTime(dispute.counter_at)}`}
+            </small>
+            <p>{dispute.counter_statement}</p>
+          </div>
+        )}
+
+        {!resolved && isRaiser && !hasResponse && (
+          <p className="fb-hint">Menunggu {counterName} menuliskan tanggapannya. Kamu tetap bisa menambah bukti.</p>
+        )}
 
         {urls.length > 0 && (
           <ul className="fb-evidence-list">
@@ -278,17 +323,51 @@ function DisputeSection({ task, canRaise, onTaskChange }) {
             <small>Keputusan admin · {formatDateTime(dispute.resolved_at)}</small>
             <p><strong>{describeResolution(dispute)}</strong></p>
             {dispute.resolution_notes && <p>{dispute.resolution_notes}</p>}
-            <p className="fb-hint">Pengembalian dana ke pemilik tugas diproses admin melalui Midtrans.</p>
+            <p className="fb-hint">
+              Dana yang dikembalikan ke pemilik tugas masuk ke saldo Wallet dan bisa ditarik lewat menu Wallet.
+            </p>
           </div>
         ) : (
-          <form className="fb-form" onSubmit={handleAddEvidence}>
-            <FilePicker files={files} onChange={setFiles} disabled={busy !== ''} />
-            <div className="fb-actions">
-              <button type="submit" className="fb-btn fb-btn-secondary" disabled={busy !== '' || files.length === 0}>
-                {busy === 'evidence' ? 'Mengunggah...' : 'Tambah bukti'}
-              </button>
-            </div>
-          </form>
+          <>
+            {!isRaiser && (
+              <form className="fb-form" onSubmit={handleRespond}>
+                <p className="fb-hint">
+                  {hasResponse
+                    ? 'Kamu bisa memperbarui tanggapanmu selama sengketa belum diputuskan.'
+                    : `${counterName} mengajukan sengketa. Tuliskan versi ceritamu agar admin bisa menilai dengan adil.`}
+                </p>
+                <label className="fb-field">
+                  <span>Tanggapanmu</span>
+                  <textarea
+                    rows={4}
+                    maxLength={1000}
+                    value={statement}
+                    onChange={(event) => setStatement(event.target.value)}
+                    placeholder="Ceritakan kejadian dari sudut pandangmu..."
+                    disabled={busy !== ''}
+                  />
+                </label>
+                <div className="fb-actions">
+                  <button
+                    type="submit"
+                    className="fb-btn fb-btn-primary"
+                    disabled={busy !== '' || statement.trim().length < 10}
+                  >
+                    {busy === 'respond' ? 'Menyimpan...' : hasResponse ? 'Perbarui tanggapan' : 'Kirim tanggapan'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <form className="fb-form" onSubmit={handleAddEvidence}>
+              <FilePicker files={files} onChange={setFiles} disabled={busy !== ''} />
+              <div className="fb-actions">
+                <button type="submit" className="fb-btn fb-btn-secondary" disabled={busy !== '' || files.length === 0}>
+                  {busy === 'evidence' ? 'Mengunggah...' : 'Tambah bukti'}
+                </button>
+              </div>
+            </form>
+          </>
         )}
       </section>
     )
@@ -304,6 +383,7 @@ function DisputeSection({ task, canRaise, onTaskChange }) {
         <form className="fb-form" onSubmit={handleRaise}>
           <p className="fb-hint">
             Dana tetap ditahan sistem sampai admin memutuskan. Pengajuan sengketa tidak dapat dibatalkan.
+            Pihak lain akan diberi kesempatan menuliskan versi ceritanya.
           </p>
           <label className="fb-field">
             <span>Jelaskan masalahnya</span>
@@ -427,7 +507,13 @@ function TaskFeedbackPanel({ task, onTaskChange }) {
         />
       )}
       {showDispute && (
-        <DisputeSection task={task} canRaise={canRaiseDispute} onTaskChange={onTaskChange} />
+        <DisputeSection
+          task={task}
+          userId={user?.id}
+          counterpart={counterpart}
+          canRaise={canRaiseDispute}
+          onTaskChange={onTaskChange}
+        />
       )}
       {showReport && <ReportSection task={task} counterpart={counterpart} />}
     </div>
