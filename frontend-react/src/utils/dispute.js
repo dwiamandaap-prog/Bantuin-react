@@ -6,7 +6,7 @@ export const DISPUTE_STATUS_LABELS = {
 }
 
 export const RESOLUTION_LABELS = {
-  refund_requester: 'Dana dikembalikan ke pemilik tugas',
+  refund_requester: 'Dana dikembalikan ke wallet pemilik tugas',
   release_runner: 'Dana diteruskan ke pelaksana',
   split: 'Dana dibagi',
 }
@@ -23,14 +23,13 @@ export function resolutionText(dispute) {
   if (dispute.resolution === 'split') {
     const runner = Number(dispute.split_runner_percent)
     return Number.isFinite(runner)
-      ? `Dana dibagi: ${runner}% ke pelaksana, ${100 - runner}% ke pemilik tugas`
+      ? `Dana dibagi: ${runner}% ke pelaksana, ${100 - runner}% dikembalikan ke wallet pemilik tugas`
       : RESOLUTION_LABELS.split
   }
 
   return RESOLUTION_LABELS[dispute.resolution] || dispute.resolution
 }
 
-// URL bukti dari BE bisa relatif (/storage/...) atau absolut.
 export function evidenceHref(url) {
   if (!url) return '#'
   if (/^https?:\/\//i.test(url)) return url

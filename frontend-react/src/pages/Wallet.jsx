@@ -23,43 +23,97 @@ function firstError(error) {
 }
 
 // Mengubah baris payment menjadi entri buku kas dari sudut pandang user.
-function toLedgerEntry(payment, userId) {
+// Satu payment bisa menghasilkan lebih dari satu baris (mis. split sengketa).
+function toLedgerEntries(payment, userId) {
   const isRunner = Number(payment.runner_id) === Number(userId)
   const title = payment.task?.title || `Tugas #${payment.task_id}`
   const date = payment.released_at || payment.paid_at || payment.created_at
-  const base = { id: `payment-${payment.id}`, taskId: payment.task_id, title, date }
+  const base = { taskId: payment.task_id, title, date }
 
   if (isRunner) {
-    if (payment.status !== 'released') return null
+    if (payment.status !== 'released') return []
 
-    return {
-      ...base,
-      note: 'Upah tugas masuk ke saldo',
-      amount: Number(payment.runner_payout ?? payment.amount),
-      tone: 'in',
-    }
+    return [
+      {
+        ...base,
+        id: `payment-${payment.id}`,
+        note: 'Upah tugas masuk ke saldo',
+        amount: Number(payment.runner_payout ?? payment.amount),
+        tone: 'in',
+      },
+    ]
   }
 
   if (payment.status === 'held') {
-    return { ...base, note: 'Dana ditahan sampai tugas selesai', amount: -Number(payment.amount), tone: 'out' }
+    return [
+      {
+        ...base,
+        id: `payment-${payment.id}`,
+        note: 'Dana ditahan sampai tugas selesai',
+        amount: -Number(payment.amount),
+        tone: 'out',
+      },
+    ]
   }
 
   if (payment.status === 'released') {
-    return {
-      ...base,
-      note: payment.refunded_at
-        ? 'Dibayarkan ke pelaksana (sebagian dikembalikan setelah sengketa)'
-        : 'Dibayarkan ke pelaksana',
-      amount: -Number(payment.amount),
-      tone: 'out',
+    const paid = Number(payment.amount)
+    const runnerPart = Number(payment.runner_payout ?? payment.amount)
+    const refunded = payment.refunded_at ? Math.max(paid - runnerPart, 0) : 0
+
+    // Split sengketa: sebagian ke pelaksana, sisanya kembali ke wallet pemberi tugas.
+    if (refunded > 0) {
+      const entries = [
+        {
+          ...base,
+          id: `payment-${payment.id}-paid`,
+          note: 'Dibayarkan ke pelaksana (dana dibagi setelah sengketa)',
+          amount: -runnerPart,
+          tone: 'out',
+        },
+      ]
+
+      entries.push({
+        ...base,
+        id: `payment-${payment.id}-refund`,
+        date: payment.refunded_at || date,
+        note: payment.refund_credited_at
+          ? 'Sebagian dana dikembalikan ke saldo walletmu'
+          : 'Sebagian dana dikembalikan (diproses manual oleh admin)',
+        amount: refunded,
+        tone: payment.refund_credited_at ? 'in' : 'neutral',
+      })
+
+      return entries
     }
+
+    return [
+      {
+        ...base,
+        id: `payment-${payment.id}`,
+        note: 'Dibayarkan ke pelaksana',
+        amount: -paid,
+        tone: 'out',
+      },
+    ]
   }
 
   if (payment.status === 'refunded') {
-    return { ...base, note: 'Dana dikembalikan ke metode pembayaranmu', amount: Number(payment.amount), tone: 'neutral' }
+    return [
+      {
+        ...base,
+        id: `payment-${payment.id}`,
+        date: payment.refunded_at || date,
+        note: payment.refund_credited_at
+          ? 'Dana dikembalikan ke saldo walletmu'
+          : 'Dana dikembalikan (diproses manual oleh admin)',
+        amount: Number(payment.amount),
+        tone: payment.refund_credited_at ? 'in' : 'neutral',
+      },
+    ]
   }
 
-  return null // pending / failed tidak ditampilkan
+  return [] // pending / failed tidak ditampilkan
 }
 
 function Wallet() {
@@ -211,7 +265,7 @@ function Wallet() {
     )
   }
 
-  const ledger = payments.items.map((payment) => toLedgerEntry(payment, user?.id)).filter(Boolean)
+  const ledger = payments.items.flatMap((payment) => toLedgerEntries(payment, user?.id))
   const canWithdraw = Number(wallet.balance) >= wallet.min_withdrawal
   const activeList = tab === 'transactions' ? payments : withdrawals
   const hasMore = activeList.page < activeList.lastPage
@@ -221,7 +275,10 @@ function Wallet() {
       <header className="wallet-head">
         <div>
           <h1>Wallet</h1>
-          <p>Saldo upah dari tugas yang kamu kerjakan, riwayat transaksi, dan penarikan dana.</p>
+          <p>
+            Saldo dari upah tugas yang kamu kerjakan dan pengembalian dana sengketa, riwayat
+            transaksi, serta penarikan dana.
+          </p>
         </div>
         <button type="button" className="wallet-refresh" onClick={loadAll} aria-label="Muat ulang" title="Muat ulang">
           <i className="bi bi-arrow-clockwise" aria-hidden="true"></i>
@@ -301,7 +358,8 @@ function Wallet() {
 
         {!canWithdraw && (
           <p className="wallet-fine-print">
-            Saldo belum mencapai batas minimal penarikan. Selesaikan tugas online untuk menambah saldo.
+            Saldo belum mencapai batas minimal penarikan. Saldo bertambah dari upah tugas online
+            atau pengembalian dana sengketa.
           </p>
         )}
         {Number(wallet.commission_percent) === 0 && (
